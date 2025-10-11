@@ -1,0 +1,42 @@
+extends layout
+
+block content
+  .row.banner
+    .col-12
+      h1 Review Starcups
+      small &nbsp;Share your experience with us!
+
+  .row
+    .col-12.col-md-8
+      form(action="/location", method="get", role="form")
+        // Name field
+        .form-group.row
+          label.col-sm-2.col-form-label(for="name") Name
+          .col-sm-10
+            input#name.form-control(type="text", name="name")
+
+        // Rating field
+        .form-group.row
+          label.col-sm-2.col-form-label(for="rating") Rating
+          .col-sm-2
+            select#rating.form-control(name="rating")
+              option(value="5") 5
+              option(value="4") 4
+              option(value="3") 3
+              option(value="2") 2
+              option(value="1") 1
+
+        // Review textarea
+        .form-group.row
+          label.col-sm-2.col-form-label(for="review") Review
+          .col-sm-10
+            textarea#review.form-control(name="review", rows="5")
+
+        // Submit button
+        .form-group.row
+          .col-sm-12
+            button.btn.btn-primary.float-right(type="submit") Add my review
+
+    .col-12.col-md-4
+      p.lead
+        | We value your feedback. Whether it's praise or suggestions, your review helps others discover great places to work with Wi-Fi.
