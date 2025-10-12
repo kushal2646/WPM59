@@ -3,23 +3,23 @@ extends layout
 block content
   .row.banner
     .col-12
-      h1 Review Starcups
+      h1 Review #{location.name}
       small &nbsp;Share your experience with us!
 
   .row
     .col-12.col-md-8
-      form(action="/location", method="get", role="form")
+      form(action=`/location/${location.slug}/review/new`, method="post", role="form")
         // Name field
         .form-group.row
           label.col-sm-2.col-form-label(for="name") Name
           .col-sm-10
-            input#name.form-control(type="text", name="name")
+            input#name.form-control(type="text", name="name", required)
 
         // Rating field
         .form-group.row
           label.col-sm-2.col-form-label(for="rating") Rating
           .col-sm-2
-            select#rating.form-control(name="rating")
+            select#rating.form-control(name="rating", required)
               option(value="5") 5
               option(value="4") 4
               option(value="3") 3
@@ -30,7 +30,7 @@ block content
         .form-group.row
           label.col-sm-2.col-form-label(for="review") Review
           .col-sm-10
-            textarea#review.form-control(name="review", rows="5")
+            textarea#review.form-control(name="review", rows="5", required)
 
         // Submit button
         .form-group.row
